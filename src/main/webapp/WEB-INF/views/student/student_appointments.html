@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>MindCare - My Appointments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body { background-color: #ffeaf6; font-family: 'Segoe UI', sans-serif; }
+        .navbar { padding-top: 20px; margin-bottom: 20px; }
+        .brand-logo { font-weight: bold; font-size: 1.5rem; color: #333; display: flex; align-items: center; gap: 10px; }
+        
+        .main-card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-top: 20px; }
+        
+        .appt-item { border-bottom: 1px solid #eee; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
+        .appt-item:last-child { border-bottom: none; }
+        
+        .status-badge { padding: 5px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+        .bg-pending { background-color: #fff3cd; color: #856404; }
+        .bg-approved { background-color: #d4edda; color: #155724; }
+    </style>
+</head>
+<body>
+
+<div class="container px-5">
+    
+    <div class="navbar d-flex justify-content-between align-items-center">
+        <div class="brand-logo">
+            <i class="fas fa-heart-pulse fa-lg" style="color: #6f42c1;"></i> MindCare
+        </div>
+        <div class="d-flex gap-4">
+            <a th:href="@{/counseling/book}" class="text-dark text-decoration-none">Book New</a>
+            <a href="#" class="text-dark fw-bold text-decoration-underline">My Appointments</a>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <a href="#" class="text-dark text-decoration-none">Logout</a>
+            <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" width="45" height="45" class="rounded-circle border" alt="Profile">
+        </div>
+    </div>
+
+    <h2 class="mb-3">My Scheduled Sessions</h2>
+
+    <div class="main-card">
+        <div th:if="${myBookings.empty}" class="text-center text-muted p-5">
+            You have no upcoming appointments.
+        </div>
+
+        <div th:each="appt : ${myBookings}" class="appt-item">
+            <div>
+                <h5 class="fw-bold mb-1" th:text="${appt.counselorName}">Dr. Sarah</h5>
+                <div class="text-muted mb-2"><i class="far fa-clock me-2"></i><span th:text="${appt.dateTime}">Date</span></div>
+                <small class="text-muted" th:if="${appt.notes != null}" th:text="'Note: ' + ${appt.notes}">Note: ...</small>
+            </div>
+            
+            <div class="text-end">
+                <div class="mb-2">
+                    <span th:if="${appt.status == 'Pending'}" class="status-badge bg-pending">Pending Approval</span>
+                    <span th:if="${appt.status == 'Approved'}" class="status-badge bg-approved">Confirmed</span>
+                </div>
+
+                <div th:if="${appt.status == 'Pending'}">
+                    <button class="btn btn-light btn-sm disabled">Waiting for MHP</button>
+                </div>
+
+                <div th:if="${appt.status == 'Approved'}">
+                    <a th:href="@{/counseling/session/waiting(role='student')}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-video"></i> Join Session
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>MindCare - Book Session</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { background-color: #ffeaf6; font-family: 'Segoe UI', sans-serif; }
+        
+        /* Navbar specific for Student */
+        .navbar { padding-top: 20px; margin-bottom: 20px; }
+        .brand-logo { font-weight: bold; font-size: 1.5rem; color: #333; display: flex; align-items: center; gap: 10px; }
+        .nav-link { color: #333 !important; font-weight: 500; font-size: 1.1rem; margin: 0 10px; }
+        .nav-link.active { border-bottom: 3px solid #6f42c1; }
+
+        /* Page Titles */
+        .cursive-title { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #333; margin-bottom: 5px; }
+        .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 30px; }
+
+        /* Main Container */
+        .white-container { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+        /* 1. Counselor Selection */
+        .counselor-card {
+            border: 1px solid #eee; border-radius: 12px; padding: 15px;
+            min-width: 300px; margin-right: 20px; cursor: pointer; transition: 0.2s;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .counselor-card:hover { border-color: #6f42c1; background: #fdfbff; }
+        .counselor-img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+        .rating-badge { background: #eee; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-left: 10px; }
+
+        /* 2. Calendar */
+        .calendar-wrapper { border: 1px solid #eee; border-radius: 10px; padding: 15px; }
+        .calendar-header { background: #ffeaf6; padding: 10px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 10px; display: flex; justify-content: space-between; }
+        .calendar-table { width: 100%; text-align: center; }
+        .calendar-table td { padding: 10px; cursor: pointer; border-radius: 8px; }
+        .calendar-table td.selected { background-color: #2c3e50; color: white; }
+
+        /* 3. Time Selection */
+        .time-btn {
+            border: 1px solid #ccc; color: #ccc; background: white;
+            border-radius: 8px; padding: 10px; width: 100%; text-align: center; margin-bottom: 15px;
+            font-weight: 300; transition: 0.2s;
+        }
+        .time-btn:hover { border-color: #2c3e50; color: #2c3e50; }
+        .time-btn.active { border-color: #2c3e50; color: #2c3e50; font-weight: 600; }
+
+        /* 4. Textarea */
+        .form-control { border-radius: 10px; border: 1px solid #ddd; padding: 15px; }
+        
+        .section-label { font-weight: 600; font-size: 1.1rem; margin-bottom: 15px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="container px-5 pb-5">
+    
+    <div class="navbar d-flex justify-content-between align-items-center">
+        <div class="brand-logo">
+            <i class="fas fa-heart-pulse fa-lg" style="color: #6f42c1;"></i> MindCare
+        </div>
+        <div class="d-flex">
+            <a href="#" class="nav-link active">Self-Test</a>
+            <a href="#" class="nav-link">Journal</a>
+            <a href="#" class="nav-link">Community</a>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <a href="#" class="text-dark text-decoration-none">Logout</a>
+            <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" width="45" height="45" class="rounded-circle border" alt="Profile">
+        </div>
+    </div>
+
+    <h1 class="cursive-title">Schedule Session</h1>
+    <p class="subtitle">Tell us more about it below. Arrange your availability</p>
+
+    <div class="white-container">
+        
+        <div class="mb-5">
+            <div class="section-label">1. Select Counselor</div>
+            <div class="d-flex overflow-auto pb-3">
+                <div class="counselor-card" th:each="c : ${counselorList}">
+                    <img th:src="${c.imageUrl}" class="counselor-img" alt="Counselor">
+                    <div>
+                        <div class="d-flex align-items-center">
+                            <span class="fw-bold text-uppercase small" th:text="${c.name}">NAME</span>
+                            <span class="rating-badge">
+                                <i class="fas fa-star text-warning"></i> 
+                                <span th:text="${c.rating}">4.6</span> 
+                                <span class="text-muted" th:text="'(' + ${c.reviewCount} + ' REVIEWS)'">(67)</span>
+                            </span>
+                        </div>
+                        <div class="fw-bold mt-1" th:text="${c.specialty}">Specialty</div>
+                        <div class="small text-muted">5 YEARS EXPERIENCE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6 pe-md-4">
+                <div class="section-label">2. Select Date</div>
+                <div class="calendar-wrapper">
+                    <div class="calendar-header">
+                        <i class="fas fa-chevron-left"></i> <span>March</span> <i class="fas fa-chevron-right"></i>
+                    </div>
+                    <table class="calendar-table">
+                        <thead><tr><th>SUN</th><th>MON</th><th>TUE</th><th>WED</th><th>THU</th><th>FRI</th><th>SAT</th></tr></thead>
+                        <tbody>
+                            <tr><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+                            <tr><td class="selected">5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+                            <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td></tr>
+                            <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-md-6 ps-md-4">
+                <div class="section-label">3. Select Time</div>
+                <div class="row g-3">
+                    <div class="col-6"><div class="time-btn">9:30 AM</div></div>
+                    <div class="col-6"><div class="time-btn">4:30 PM</div></div>
+                    <div class="col-6"><div class="time-btn">10:30 AM</div></div>
+                    <div class="col-6"><div class="time-btn">5:30 PM</div></div>
+                    <div class="col-6"><div class="time-btn">11:30 AM</div></div>
+                    <div class="col-6"><div class="time-btn active">6:30 PM</div></div> <div class="col-6"><div class="time-btn">2:30 PM</div></div>
+                    <div class="col-6"><div class="time-btn">7:30 PM</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <div class="section-label">Description*</div>
+            <textarea class="form-control" rows="4"></textarea>
+            <div class="text-end text-muted small mt-1">1000 characters remaining</div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

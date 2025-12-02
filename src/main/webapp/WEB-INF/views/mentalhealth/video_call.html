@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>MindCare - Live Session</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Dark Mode Background */
+        body { background-color: #202124; font-family: 'Segoe UI', sans-serif; color: white; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+
+        /* Top Bar */
+        .call-navbar { background-color: #ffeaf6; padding: 10px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .brand-logo { color: #333; font-weight: bold; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+        
+        /* Video Area */
+        .video-container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 20px; position: relative; }
+        
+        .main-video {
+            width: 85%; height: 85%; object-fit: cover;
+            border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .pip-video {
+            position: absolute; bottom: 40px; right: 50px;
+            width: 180px; height: 120px; border-radius: 8px;
+            border: 2px solid rgba(255,255,255,0.2);
+            object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Controls */
+        .controls-bar { background-color: #202124; padding: 20px; display: flex; justify-content: center; gap: 15px; }
+        .control-btn { width: 50px; height: 50px; border-radius: 50%; background-color: #3c4043; border: none; color: white; font-size: 1.2rem; transition: 0.2s; }
+        .control-btn:hover { background-color: #4d5155; }
+        .btn-end { background-color: #ea4335; width: 70px; border-radius: 30px; }
+        .btn-end:hover { background-color: #d93025; }
+    </style>
+</head>
+<body>
+
+    <div class="call-navbar">
+        <div class="brand-logo">
+            <i class="fas fa-heart-pulse" style="color: #6f42c1;"></i> MindCare Live
+        </div>
+        <span class="badge bg-danger">REC</span>
+    </div>
+
+    <div class="video-container">
+        <img src="https://images.pexels.com/photos/1181605/pexels-photo-1181605.jpeg" class="main-video">
+        
+        <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg" class="pip-video">
+    </div>
+
+    <div class="controls-bar">
+        <button class="control-btn"><i class="fas fa-microphone"></i></button>
+        <button class="control-btn"><i class="fas fa-video"></i></button>
+        
+        <a href="../schedule" class="control-btn btn-end d-flex align-items-center justify-content-center text-decoration-none text-white">
+            <i class="fas fa-phone-slash"></i>
+        </a>
+    </div>
+
+</body>
+</html>
